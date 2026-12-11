@@ -1,4 +1,6 @@
-import math  # math module import kiya - math.fabs ke liye (absolute value)
+class LinearEquationSolver:
+    def __init__(self):
+        pass
 
 # ============================================================
 # MATRIX A INPUT FUNCTION
@@ -178,19 +180,23 @@ def elimination_process(AUG):
         if pivot_row != i:  # agar pivot row change hua
             AUG[i], AUG[pivot_row] = AUG[pivot_row], AUG[i]  # rows swap kar do
 
-        DIAGONAL = AUG[i][i]  # diagonal element (pivot) store kiya for later use
+         # diagonal element ka value store karo
+        # ye isliye because multiplication is faster than division
 
         # ----- ELIMINATION - ROWS BELOW KO ZERO BANAO -----
         # Ab rows below current row ko eliminate karte hain
         for H in range(i + 1, rows_AUG):  # H = row index (current row ke neeche)
-            factor = AUG[H][i] / DIAGONAL  # elimination factor calculate karo
+            factor = AUG[H][i]/AUG[i][i]  # elimination factor calculate karo
             # Factor = H-th row mein i-th column ko zero banane ke liye multiplier
             # for example: for factor of 2nd row 1st column element
             # factor = AUG[1][0] / AUG[0][0]
             # means factor = (element below pivot) / (pivot element) column wise
             # for example: for factor of 3rd row 2nd column element
             # factor = AUG[2][1] / AUG[1][1]
-            for j in range(cols_AUG):  # har column ke liye loop
+            for j in range(i , cols_AUG):  # har column ke liye loop
+                # iska matlab hai ki hum sirf i se lekar cols_AUG tak ke columns ko process karte hain
+                # yani pivot column se right wale columns hi process hote hain iska fayda ye hai ki 
+                # hum pivot column ke left wale elements ko zero nahi karte
                 # here AUG[H][j] vo position wala element hai jisko eliminate karna hai
                 # and row[i][j] purana wala element jo factor se multiply hoke eliminate karega 
                 AUG[H][j] = AUG[H][j] - factor * AUG[i][j]  # eliminate karo
@@ -249,9 +255,10 @@ def back_substitution(AUG, cols_B):
                 raise ValueError(f"Singular at row {i}")  # error raise karo
 
             X_VECTORS[i][b_col] = RHS / AUG[i][i]  # divide karo variable isolate karne ke liye
+            # ye isliye because multiplication is faster than division it is same as rhs/ aug[i][i] 
             # Formula: variable = RHS / diagonal_coefficient
             # Isse current variable ki value mil jati hai
-            # fr humne remaining sum ko diagonal se divide kar diya to humne x ki value nikal li
+            # fr humne remaining sum ko diagonal se multiply kar diya to humne x ki value nikal li
 
     return X_VECTORS  # solution matrix return karo
 
@@ -285,12 +292,19 @@ def ERROR_CHECK(matrix_A, X_VECTORS, matrix_B):
             for k in range(len(X_VECTORS)):  # phir uske andar ke elements ke liye - k = common dimension
                 # Formula: (A*X)[i][j] = sum(A[i][k] * X[k][j]) for all k
                 calculated_value += matrix_A[i][k] * X_VECTORS[k][j]  # matrix_A[i][k] * X_VECTORS[k][j] ka result calculated_value me add ho jayega
-            error = math.fabs(calculated_value - matrix_B[i][j])  # absolute error nikalo
+            error = abs(calculated_value - matrix_B[i][j])  # absolute error nikalo
             # Error = |calculated - actual| - absolute value using math.fabs
             max_error = max(max_error, error)  # maximum error update karo
     print(f"\nMax residual error = {max_error:.3e}")  # error print karo (scientific notation)
     # .3e = 3 decimal places in scientific notation (e.g., 1.234e-10)
     return max_error  # maximum error return karo
+
+#================================================================================
+#================================================================================
+#================================================================================
+
+
+
 
 
 # ============================================================

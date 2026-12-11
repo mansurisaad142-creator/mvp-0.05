@@ -1,5 +1,5 @@
 import pytest
-from analytic import heat_rate, thermal_resistance
+from analytic import heat_rate, thermal_resistance, temperature_on_point, plot_temperature_distribution
 
 def test_known_value():  
     """Test with known values to verify calculation accuracy.""" 
@@ -22,3 +22,11 @@ def test_thermal_resistance_calculation():
     """Test thermal resistance calculation with known values."""
     R = thermal_resistance(400.0, 1e-6, 0.5)
     assert R == pytest.approx(1250.0)
+
+def test_temperature_on_point():
+    """Test temperature calculation at a specific point."""
+    T = temperature_on_point(400.0, 1e-6, 0.5, 300.0, 4.0, 0.25)
+    assert T == pytest.approx(152.0)
+
+# Run tests
+# python -m pytest -v

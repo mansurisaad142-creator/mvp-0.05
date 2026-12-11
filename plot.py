@@ -1,7 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-
 def get_input():
     K = float(input("Enter the value of K(unit W/m.K): ")) # W/m.K # thermal conductivity of the material
     A = float(input("Enter the value of A(unit m^2): ")) # m^2 # wire cross sectional area
@@ -11,18 +10,7 @@ def get_input():
     position = float(input("Enter the position (m): "))
     return K, A, L, T_hot, T_cold, position
 
-def  plot_temperature_distribution(K,A, L, T_hot, T_cold):
-    n=np.linspace(0, L, 100) # 0 se 0.5 m tak 100 barabar doori wale points. Matlab taar par 100 jagahein jahan hum temperature dekhenge.
-    # hum 100 points par temperature calculate kar rahe hain 
-    T=T_hot - (T_hot - T_cold) * n / L # T is the temperature distribution across the wire  
-    # formula for temperature distribution
-    plt.plot(n, T) # plot the temperature distribution
-    plt.xlabel("Length (m)")
-    plt.ylabel("Temperature (K)")
-    plt.title("Temperature Distribution")
-    plt.grid(True)
-    plt.savefig("temperature_distribution.png", dpi=150, bbox_inches="tight")# ye  image mvp 0.05 folder me save kar dega
-    plt.show() # show the plot
+
 
 def heat_rate(K, A, L, T_hot, T_cold):
     Q = K * A * (T_hot - T_cold) / L # Q is the heat transfer rate
@@ -42,10 +30,39 @@ def thermal_resistance(K, A, L):
     print("The thermal resistance is:", R, "K/W")
     return R
 
+def heat_flux(K, A, L, T_hot, T_cold):
+    q = K * (T_hot - T_cold) / L    # A cancel ho gaya
+    print("The heat flux is:", q, "W/m^2")
+    return q
+
+
+
+
+def graph_of_temerature_vs_position(K, A, L, T_hot, T_cold):
+    n = np.linspace(0, L, 100)
+    T = T_hot - (T_hot - T_cold) * n / L
+    plt.plot(n, T)
+    plt.xlabel("Length (m)")
+    plt.ylabel("Temperature (K)")
+    plt.title("Temperature Distribution")
+    plt.grid(True)
+    plt.savefig("temperature_distribution.png", dpi=150, bbox_inches="tight")
+    #plt.show()
+
 if __name__ == "__main__":
     K, A, L, T_hot, T_cold , position = get_input()
-    plot_temperature_distribution(K, A, L, T_hot, T_cold)
+    
     heat_rate(K, A, L, T_hot, T_cold)
     temperature_on_point(K, A, L, T_hot, T_cold , position)
     thermal_resistance(K, A, L)
+    heat_flux(K, A, L, T_hot, T_cold)
+    want_to_see_graph = input("Do you want to see the graph? (y/n): ")
+    if want_to_see_graph == "y":
+        graph_of_temerature_vs_position(K, A, L, T_hot, T_cold)
+    else:
+        print("Thank you for using the program!")
+        exit()
+
+
+
 
