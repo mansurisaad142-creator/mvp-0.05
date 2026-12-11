@@ -1,43 +1,43 @@
 # Work Log
 
-Daily progress journal — honest record, including the days that went to waste.
+Daily progress journal.
 
 ## November 2026
 
 ### Day 1 — 6 Nov
 - Implemented a general Gaussian elimination solver for linear systems.
-- Planned for next session: edge cases, plus a lecture and a research paper.
+- Planned edge cases, a lecture, and a research paper for the next session.
 
 ### Day 2 — 7 Nov
-- Wasted. AI tools and search ate the whole day until ~7pm.
+- Unproductive day — no progress.
 
 ### Day 3 — 8 Nov
 - Completed and optimized the linear equation solver.
-- Still managed to waste ~5 hours.
+- Partial day — significant time unaccounted for.
 
 ### Day 4 — 9 Nov
-- Wasted — pure laziness.
+- Unproductive day.
 
-### Day 5 — 10 Nov (approx., half day)
-- Half day lost to a trip to grandmother's place.
+### Day 5 — 10 Nov (approx.)
+- Half day — unproductive.
 
 ### Day 6 — 18 Nov
-- Wasted — just returned from a wedding.
+- Unproductive day.
 
 *(No entries for 19–24 Nov.)*
 
 ### Day 13 — 25 Nov
-- Computed steady-state heat flow per second through a rod.
+- Computed steady-state heat flow through a rod.
 - Plotted temperature vs. length of the rod.
 
 ### Day 14 — 26 Nov
-- Mostly wasted — couldn't study at college, got stuck packing at home.
-- Plan for next day: NumPy, Matplotlib, and implementing the physics lecture material.
+- Mostly unproductive.
+- Planned NumPy, Matplotlib, and physics lecture implementation for the next session.
 
 ## December 2026
 
 ### Day 20 — 1 Dec
-- The days in between were wasted.
+- Unproductive stretch — no logged progress since 26 Nov.
 
 ### Day 22 — 3 Dec
 - Implemented the Thomas algorithm (general version) — O(N²) time.
@@ -46,4 +46,5 @@ Daily progress journal — honest record, including the days that went to waste.
 - Re-implemented the Thomas algorithm with AI assistance and cleaner logic — O(N) time.
 
 ### Day 24 — 11 Dec
-- Optimized the Thomas algorithm and built a timing comparison plot: Gaussian elimination vs. Thomas on a 100×100 matrix.
+- Optimized the Thomas algorithm.
+- Built a timing comparison: Gaussian elimination vs. Thomas on a 100×100 matrix.
