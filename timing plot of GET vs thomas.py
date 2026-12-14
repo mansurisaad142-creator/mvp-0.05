@@ -172,7 +172,7 @@ def plot_results(df):
 
     plt.tight_layout()
     plt.savefig("timing_GET_vs_thomas.png", dpi=150)
-    plt.show()
+
 
 
 # ============================================================
@@ -189,7 +189,6 @@ def save_table_image(df):
     table.set_fontsize(9) # font size 9
     table.scale(1, 1.5)                             # rows thodi stretch — readable
     plt.savefig("results_table.png", dpi=150, bbox_inches="tight") # save the table
-    plt.close(fig)                                  # memory free — show() nahi hai
 
 
 if __name__ == "__main__":
@@ -266,6 +265,6 @@ if __name__ == "__main__":
     # create a dataframe
     print("\n===== Results (pandas DataFrame) =====") # print the results
     print(df.round(6)) # print the results
-    df.to_csv("benchmark_results.csv", index=False)   # Excel/report ke liye save
+    df.to_csv("benchmark_results_new.csv", index=False)   # Excel/report ke liye save
     save_table_image(df)      # pehle table image — plt.show() baad mein block karta hai
     plot_results(df) # plot the results
