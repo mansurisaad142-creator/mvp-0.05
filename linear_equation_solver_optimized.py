@@ -1,4 +1,7 @@
+import time
+import math
 class LinearEquationSolver:
+
     def __init__(self):
         pass
 
@@ -149,7 +152,8 @@ def augment_matrix(matrix_A, matrix_B, rows_A):
 # Partial pivoting = current column mein sabse bada element ko pivot banate hain
 # Ye numerical stability ke liye important hai - floating-point errors kam hoti hain
 # ============================================================
-def elimination_process(AUG):
+def forward_elimination(AUG):
+    start_time = time.perf_counter()
     rows_AUG = len(AUG)  # total rows count nikala
     cols_AUG = len(AUG[0])  # total columns count nikala
 
@@ -207,7 +211,7 @@ def elimination_process(AUG):
                 # for example: for elimination of 2nd row 1st column element
                 # AUG[1][0] = AUG[1][0] - factor * AUG[0][0]
 
-    return AUG  # upper triangular matrix return karo
+    return AUG  , start_time# upper triangular matrix return karo
 
 
 # ============================================================
@@ -259,8 +263,9 @@ def back_substitution(AUG, cols_B):
             # Formula: variable = RHS / diagonal_coefficient
             # Isse current variable ki value mil jati hai
             # fr humne remaining sum ko diagonal se multiply kar diya to humne x ki value nikal li
+    end_time = time.perf_counter()
 
-    return X_VECTORS  # solution matrix return karo
+    return X_VECTORS , end_time # solution matrix return karo
 
 
 # ============================================================
@@ -283,7 +288,7 @@ def print_final_solution(X_VECTORS):
 # Residual error = |A*X - B| - ye chhota hona chahiye agar solution sahi hai
 # Agar error bahut bada hai toh solution galat hai
 # ============================================================
-def ERROR_CHECK(matrix_A, X_VECTORS, matrix_B):
+def ERROR_CHECK(matrix_A, X_VECTORS, matrix_B, start_time, end_time):
     # yaha hum error check karte hai
     max_error = 0.0  # maximum error store karne ke liye - initially 0
     for i in range(len(matrix_A)):  # pehle row ke liye - i = row index of A
@@ -296,6 +301,7 @@ def ERROR_CHECK(matrix_A, X_VECTORS, matrix_B):
             # Error = |calculated - actual| - absolute value using math.fabs
             max_error = max(max_error, error)  # maximum error update karo
     print(f"\nMax residual error = {max_error:.3e}")  # error print karo (scientific notation)
+    print(f"\nexecution time is = {end_time - start_time:.6f} seconds")  # execution time print karo
     # .3e = 3 decimal places in scientific notation (e.g., 1.234e-10)
     return max_error  # maximum error return karo
 
@@ -340,12 +346,12 @@ def main():
     # ----- STEP 4: FORWARD ELIMINATION -----
     print("ELIMINATION PROCESS")
     print("=" * 50)
-    AUG = elimination_process(AUG)  # upper triangular form banao
+    AUG, start_time = forward_elimination(AUG)  # upper triangular form banao
     # Elimination process = partial pivoting + row operations
     # Result: diagonal ke neeche sab elements zero
 
     # ----- STEP 5: BACK SUBSTITUTION -----
-    X_VECTORS = back_substitution(AUG, cols_B)  # solution nikalo
+    X_VECTORS, end_time = back_substitution(AUG, cols_B)  # solution nikalo
     # Back substitution = last row se start karke variables calculate karna
 
     # ----- STEP 6: SOLUTION PRINT KARO -----
@@ -353,7 +359,7 @@ def main():
     # Har variable ki value clean format mein print hoti hai
 
     # ----- STEP 7: ERROR CHECK -----
-    ERROR_CHECK(matrix_A, X_VECTORS, matrix_B)  # verify karo
+    ERROR_CHECK(matrix_A, X_VECTORS, matrix_B, start_time, end_time)  # verify karo
     # Residual error check karte hain - AX = B verify karte hain
 
 

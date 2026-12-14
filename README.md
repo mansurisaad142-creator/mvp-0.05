@@ -9,8 +9,10 @@ finite-difference solver, an AI surrogate, and Ansys. (Status: Week 1)
 
 ## What works now
 Constant-k rod: analytic T(x) plot and heat flow Q.
+Solver benchmark: Thomas vs Gaussian elimination vs NumPy — timing, accuracy check, and plots.
 
 ![T(x)](analytic.png)
+![timing](timing_GET_vs_thomas.png)
 
 ## How to run
 python plot_analytic.py     (jo bhi tera file path ho)
@@ -26,12 +28,12 @@ Own solver, then AI surrogate, then Ansys, then benchmark all three.
 ## What's in this repo
 Numerical methods and scientific computing experiments in Python:
 
-- `thomas_algorithm_optimized.py` — Thomas algorithm for tridiagonal systems, O(N) time, O(N) space, with residual error check (`|Ax − b|`)
-- `thomas_algorithm_my_style_on2.py` — earlier O(N) variant with zero-pivot checks
+- `thomas_algorithm_optimized_ai_assistance.py` — Thomas algorithm for tridiagonal systems, O(N) time, with residual error check (`|Ax − b|`)
 - `linear_equation_solver_optimized.py` — Gaussian elimination solver for general linear systems
+- `timing plot of GET vs thomas.py` — benchmark: Thomas vs Gaussian vs NumPy on random tridiagonal systems (timing + accuracy + plots)
 - `analytic.py`, `graph.py`, `plot_analytics.py`, `plot.py` — 1D steady-state heat conduction: analytic solution and plots
 - `material_database.py` — material property data for the heat solver
-- `numpy- linear equation solver.py`, `import numpy as np.py`, `riemann summation.py`, `riemann summation optimized.py`, `summation function.py` — smaller NumPy/math experiments
+- `numpy- linear equation solver.py`, `riemann summation.py`, `riemann summation optimized.py`, `summation function.py` — smaller NumPy/math experiments
 - `data.npz`, `*.png` — saved simulation data and figures
 
 ## Progress log

@@ -48,3 +48,7 @@ Daily progress journal.
 ### Day 24 — 11 Dec
 - Optimized the Thomas algorithm.
 - Built a timing comparison: Gaussian elimination vs. Thomas on a 100×100 matrix.
+
+### Day 25 — 13 Dec
+- Built a solver benchmark with AI assistance — Thomas algorithm vs Gaussian elimination vs NumPy on random tridiagonal systems.
+- Added reps-based timing, accuracy check against `np.linalg.solve`, pandas DataFrame output, and linear + log-log plots.
