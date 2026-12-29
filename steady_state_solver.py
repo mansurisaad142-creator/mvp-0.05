@@ -146,8 +146,7 @@ def main():
     T_h = 100.0    # Hot temperature (K)
     N = 100        # Number of grid points
     
-    print("=" * 60)
-    print("WEEK 3: 1D Steady-State Heat Equation")
+    
     print("=" * 60)
     print(f"Parameters:")
     print(f"  L = {L} m")
@@ -156,20 +155,19 @@ def main():
     print(f"  T_c = {T_c} K")
     print(f"  T_h = {T_h} K")
     print(f"  N = {N} grid points")
-    print()
-    
+    print() 
     # Solve numerically
-    print("Solving numerically using Thomas algorithm...")
+    
     x, T_numerical = solve_steady_state(L, k, q_dot, T_c, T_h, N)
-    print("[OK] Numerical solution completed")
+    
     
     # Analytical solution
-    print("Computing analytical solution...")
+
     T_analytical = analytic_solution(x, L, k, q_dot, T_c, T_h)
-    print("[OK] Analytical solution completed")
+    
     
     # Compare solutions
-    print("\nComparing solutions...")
+    
     max_error, mean_error = calculate_error(T_numerical, T_analytical)
     print(f"Max error: {max_error:.2e}")
     print(f"Mean error: {mean_error:.2e}")
@@ -180,20 +178,11 @@ def main():
     else:
         print("[WARNING] Error is larger than expected")
     
-    # Plot results
-    print("\nGenerating plots...")
+
     plot_comparison(x, T_numerical, T_analytical, L, k, q_dot, T_c, T_h)
-    print("[OK] Plots saved to steady_state_comparison.png")
+    
     plt.close('all')  # Close all figures
-    
-    # Print sample values
-    print("\nSample temperature values:")
-    print(f"{'x':>8} {'T_numerical':>15} {'T_analytical':>15} {'Error':>15}")
-    print("-" * 55)
-    for i in range(0, N, 10):
-        print(f"{x[i]:8.3f} {T_numerical[i]:15.6f} {T_analytical[i]:15.6f} "
-              f"{abs(T_numerical[i] - T_analytical[i]):15.2e}")
-    
+
     
 
 if __name__ == "__main__":

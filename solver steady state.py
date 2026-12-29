@@ -18,9 +18,11 @@
 
 import numpy as np
 import matplotlib
-matplotlib.use('Agg')  # Use non-interactive backend
+matplotlib.use('Agg')  # Use non-interactive backend # iska matlab hai ki plot save ho jayega without showing it
 import matplotlib.pyplot as plt
 import thomas_algorithm_simple as ta
+import pandas as pd
+from matplotlib.backends.backend_pdf import PdfPages
 
 
 def solve_steady_state(L, k, q_dot, T_c, T_h, N=100):
@@ -163,8 +165,76 @@ def plot_comparison(x, T_numerical, T_analytical, L, k, q_dot, T_c, T_h):
     plt.tight_layout()
     plt.savefig('steady_state_comparison.png', dpi=150)
     # plt.show()  # Commented out to avoid blocking
+#=====================================================================================
+# pdf plotting
+#=====================================================================================
+def save_results(x, T_numerical, T_analytical, N):
+    """
+    Save results to CSV file and PDF table (4 pages).
+    """
+    # Step 1: DataFrame banana — har node ka x, T_num, T_ana, error
+    df = pd.DataFrame({
+        'x': x,
+        'T_numerical': T_numerical,
+        'T_analytical': T_analytical,
+        'error': np.abs(T_numerical - T_analytical)
+    })
+
+    # Step 2: CSV file mein save karo
+    df.to_csv('steady_state_results.csv', index=True)
+    print("Results saved to 'steady_state_results.csv'")
+
+    # Step 3: PDF settings — har page pe 25 rows
+    rows_per_page = 25
+    total_pages = int(np.ceil(len(df) / rows_per_page))  # 100/25 = 4 pages
+
+    # Step 4: PDF file open karo (with block — khatam hone pe auto-close)
+    with PdfPages('results_table.pdf') as pdf:
+        # Step 5: Har page ke liye loop
+        for page in range(total_pages):
+            # Is page ki rows nikaalo (page 0: rows 0-24, page 1: rows 25-49, ...)
+            chunk = df.iloc[page * rows_per_page : (page + 1) * rows_per_page]
+
+            # Naya blank page banao (A4 portrait size)
+            fig, ax = plt.subplots(figsize=(11, 8.5))
+            ax.axis('off')  # Axes ka border/scale hide karo — sirf table dikhega
+
+            # Har row ko formatted string mein convert karo (taaki table mein clean dikhe)
+            cell_text = [
+                [
+                    f"{row['x']:.4f}",            # x — 4 decimal places
+                    f"{row['T_numerical']:.6f}", # numerical T — 6 decimals
+                    f"{row['T_analytical']:.6f}",# analytical T — 6 decimals
+                    f"{row['error']:.2e}"        # error — scientific notation
+                ]
+                for _, row in chunk.iterrows()  # chunk ki har row pe loop
+            ]
+
+            # Table draw karo center mein
+            table = ax.table(
+                cellText=cell_text,   # actual data
+                colLabels=['x (m)', 'T_numerical (K)', 'T_analytical (K)', 'error'],  # header row
+                loc='center',         # page ke center mein
+                cellLoc='center'      # har cell ka text center aligned
+            )
+            table.auto_set_font_size(False)  # auto font off — manually set karenge
+            table.set_fontsize(10)           # font size 10
+            table.scale(1, 1.5)              # rows ko thoda stretch karo taaki fit ho
+
+            # Page title — "Page 1/4" jaisa dynamic
+            ax.set_title(f'Steady State Results — Page {page + 1}/{total_pages} (N={N})',
+                         fontsize=14, pad=20)
+
+            # Ye page PDF mein add karo
+            pdf.savefig(fig)
+
+            # Figure close karo — memory free (warna 4 figures memory mein atak jaayenge)
+            plt.close(fig)
+
+    print("PDF saved to 'results_table.pdf'")
 
 
+#=====================================================================================
 def main():
     """
     Main function to run Week 3 demonstration.
@@ -215,20 +285,10 @@ def main():
     print("\nGenerating plots...")
     plot_comparison(x, T_numerical, T_analytical, L, k, q_dot, T_c, T_h)
     print("[OK] Plots saved to steady_state_comparison.png")
+
+    save_results(x, T_numerical, T_analytical, N)
+    
     plt.close('all')  # Close all figures to free memory
     
-    # Print sample values
-    print("\nSample temperature values:")
-    print(f"{'x':>8} {'T_numerical':>15} {'T_analytical':>15} {'Error':>15}")
-    print("-" * 55)
-    for i in range(0, N, 10):
-        print(f"{x[i]:8.3f} {T_numerical[i]:15.6f} {T_analytical[i]:15.6f} "
-              f"{abs(T_numerical[i] - T_analytical[i]):15.2e}")
-    
-    print("\n" + "=" * 60)
-    print("Week 3 Complete!")
-    print("=" * 60)
-
-
 if __name__ == "__main__":
     main()

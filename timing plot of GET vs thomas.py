@@ -2,6 +2,13 @@
 # FILE : timing plot of GET vs thomas.py
 # KAAM : Thomas (O(N)) vs Gaussian elimination (O(N^3)) — speed + accuracy compare
 #
+# KEY FORMULAS & CONCEPTS:
+#   - Time complexity: Thomas = O(N), Gaussian = O(N^3)
+#   - Speedup = slow_time / fast_time (higher = faster algorithm)
+#   - Error = max(|solver_result - numpy_result|) — numpy is reference
+#   - t * 1e3 = convert seconds to milliseconds for display
+#   - log-log plot slope = complexity exponent (Thomas ~1, Gaussian ~3)
+#
 # FLOW :
 #   1. random_system(N)          -> ek random system, dono solvers ko SAME
 #   2. thomas_time / gaussian_time -> reps baar chalao, average time
@@ -151,6 +158,7 @@ def plot_results(df):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5))
 
     # left graph — linear scale
+    # NOTE: t * 1e3 = seconds ko milliseconds mein convert karna (1 second = 1000 ms)
     ax1.plot(sizes, [t * 1e3 for t in t_thomas], "o-", label="Thomas (O(N))")
     ax1.plot(sizes, [t * 1e3 for t in t_gauss], "s-", label="Gaussian Elimination (O(N^3))")
     ax1.plot(sizes, [t * 1e3 for t in numpy_time], "^-", label="NumPy (O(N^3))")
@@ -161,6 +169,8 @@ def plot_results(df):
     ax1.grid(True, alpha=0.3)
 
     # right graph — log-log scale, slope ~ complexity
+    # NOTE: log-log plot mein slope se time complexity pata chalti hai
+    # Thomas slope ~1 (O(N)), Gaussian slope ~3 (O(N^3))
     ax2.loglog(sizes, [t * 1e3 for t in t_thomas], "o-", label="Thomas")
     ax2.loglog(sizes, [t * 1e3 for t in t_gauss], "s-", label="Gaussian Elimination")
     ax2.loglog(sizes, [t * 1e3 for t in numpy_time], "^-", label="NumPy")
@@ -172,7 +182,7 @@ def plot_results(df):
 
     plt.tight_layout()
     plt.savefig("timing_GET_vs_thomas.png", dpi=150)
-
+    plt.show()
 
 
 # ============================================================
@@ -189,6 +199,7 @@ def save_table_image(df):
     table.set_fontsize(9) # font size 9
     table.scale(1, 1.5)                             # rows thodi stretch — readable
     plt.savefig("results_table.png", dpi=150, bbox_inches="tight") # save the table
+    plt.close(fig)                                  # memory free — show() nahi hai
 
 
 if __name__ == "__main__":
@@ -217,7 +228,9 @@ if __name__ == "__main__":
         A = [row[:] for row in AUG] # deep copy
         A, _ = gaussian.forward_elimination(A) # forward elimination
         x_gauss, _ = gaussian.back_substitution(A, cols_B) # backward substitution
-
+    #=============================================================
+    # numpy solve
+    #=============================================================
         # numpy se solve — ye "sahi jawab" hai, isse compare karenge
         A_np = np.array([row[:N] for row in AUG]) # coefficient matrix
         b_np = np.array([row[N:] for row in AUG]) # right hand side
@@ -233,16 +246,36 @@ if __name__ == "__main__":
         # solution ek baar banao (har rep pe same aata hai)
         x_numpy = np.linalg.solve(A_np, b_np)
 
+    #=============================================================
+    # error calculation
+    #=============================================================
+
 
         # dono solvers ka numpy se error
         thomas_err = max_diff(x_thomas, x_numpy, N, cols_B) # error for thomas solver
         gaussian_err = max_diff(x_gauss, x_numpy, N, cols_B) # error for gaussian solver
 
-        # speedup = gaussian_time / thomas_time (kitna faster hai Thomas)
-        thomas_vs_gauss = t_gauss / t_thomas if t_thomas > 0 else 0.0
-        gauss_vs_numpy = t_gauss / numpy_time if numpy_time > 0 else 0.0
-        thomas_vs_numpy = t_thomas / numpy_time if numpy_time > 0 else 0.0
+    #=============================================================
+    # speedup calculation
+    #=============================================================
 
+        # speedup formulas:
+        # thomas_vs_gauss = Gaussian time / Thomas time
+        #   = kitna faster hai Thomas compared to Gaussian (higher = better for Thomas)
+        # gauss_vs_numpy = Gaussian time / NumPy time
+        #   = Gaussian kitna slow hai NumPy se (higher = Gaussian slower)
+        # thomas_vs_numpy = Thomas time / NumPy time
+        #   = Thomas kitna slow hai NumPy se (lower = Thomas faster)
+        
+        # agar time 0 hai toh division by zero avoid karne ke liye 0.0 return karo
+        thomas_vs_gauss = t_gauss / t_thomas if t_thomas > 0 else 0.0  # Thomas vs Gaussian speedup
+        gauss_vs_numpy = t_gauss / numpy_time if numpy_time > 0 else 0.0  # Gaussian vs NumPy comparison
+        thomas_vs_numpy = t_thomas / numpy_time if numpy_time > 0 else 0.0  # Thomas vs NumPy comparison
+        
+
+    #=============================================================
+    # results append
+    #=============================================================
         results.append({ # append the results to the list
             "N": N, # number of equations
             "thomas_time": t_thomas, # time for thomas solver
@@ -254,6 +287,10 @@ if __name__ == "__main__":
             "gauss_vs_numpy": gauss_vs_numpy, # gaussian numpy se kitna slow
             "thomas_vs_numpy": thomas_vs_numpy # thomas numpy se kitna slow
         })
+        # print results with formatting:
+        # *1e3 = seconds to milliseconds
+        # :10.4f = 10 characters wide, 4 decimal places
+        # :8.1f = 8 characters wide, 1 decimal place
         print(f"N={N:4d}  Thomas={t_thomas*1e3:10.4f} ms   " # print the results
               f"Gaussian={t_gauss*1e3:12.2f} ms   " # print the results
               f"NumPy={numpy_time*1e3:10.4f} ms   " # print the results
@@ -261,10 +298,12 @@ if __name__ == "__main__":
               f"thomas_err={thomas_err:.2e}  gauss_err={gaussian_err:.2e}") # print the results
 
     df = pd.DataFrame(results) #
+#=================================================================
+# 
     
     # create a dataframe
     print("\n===== Results (pandas DataFrame) =====") # print the results
     print(df.round(6)) # print the results
-    df.to_csv("benchmark_results_new.csv", index=False)   # Excel/report ke liye save
+    df.to_csv("benchmark_results.csv", index=False)   # Excel/report ke liye save
     save_table_image(df)      # pehle table image — plt.show() baad mein block karta hai
     plot_results(df) # plot the results

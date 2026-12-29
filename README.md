@@ -4,6 +4,8 @@ and comparing it against ansys as a benchmark and bind it in a complete end to e
 
 # Cryo Heat Solver
 
+[![pytest](https://github.com/mansurisaad142-creator/mvp-0.05/actions/workflows/pytest.yml/badge.svg)](https://github.com/mansurisaad142-creator/mvp-0.05/actions/workflows/pytest.yml)
+
 1D heat solver for a cryogenic copper wire, built three ways: my own
 finite-difference solver, an AI surrogate, and Ansys. (Status: Week 3 Complete)
 
@@ -15,15 +17,16 @@ finite-difference solver, an AI surrogate, and Ansys. (Status: Week 3 Complete)
   - Analytical solution comparison
   - Error ~1e-12 (verified)
 
-![T(x)](analytic.png)
+![T(x)](temperature_distribution.png)
 ![timing](timing_GET_vs_thomas.png)
 ![steady state](steady_state_comparison.png)
 
 ## How to run
 ```bash
-python plot_analytic.py                    # Week 1: analytic solution
+python plot_analytics.py                   # Week 1: analytic solution
 python "timing plot of GET vs thomas.py"   # Week 2: solver benchmark
 python steady_state_solver.py             # Week 3: steady-state solver
+python -m pytest -v                       # tests
 ```
 
 ## Concepts (my words)
@@ -48,17 +51,18 @@ Numerical methods and scientific computing experiments in Python:
 ### Benchmarks & Analysis
 - `timing plot of GET vs thomas.py` — Thomas vs Gaussian vs NumPy benchmark
 - `benchmark thomas vs gauss vs numpy.py` — Alternative benchmark script
-- `solver_steady_state.py` — Earlier version of steady-state solver
 
 ### Analytics & Plotting
 - `analytic.py`, `graph.py`, `plot_analytics.py`, `plot.py` — 1D heat conduction analytics
-- `analytic_T test.py` — Analytical solution testing
-- `# steady state testing.py` — Steady-state formula documentation
+- `# steady state testing with internal heat generation.py` — Steady-state with heat generation testing
 
 ### Utilities
 - `material_database.py` — Material property data
 - `numpy- linear equation solver.py`, `riemann summation.py`, `summation function.py` — Smaller experiments
-- `data.npz`, `*.png` — Saved data and figures
+- `*.png`, `*.pdf` — Saved data and figures
+
+### Tests
+- `tests/test_analysis.py` — pytest suite for heat-transfer functions (`heat_rate`, `thermal_resistance`, `temperature_on_point`, `plot_temperature_distribution`) in `analytic.py`
 
 ## Progress log
 Daily work journal (wins and wasted days both): [log.md](log.md)
